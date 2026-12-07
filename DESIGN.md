@@ -103,7 +103,7 @@
 | `02-features-2-one-on-one.jpg` | 課程特色 02 個別指導 | 側拍（已調色） |
 | `02-features-3-personal-style.jpg` | 課程特色 03 因材施教 | 側拍（已調色） |
 | `03-info-tools.jpg` | 課程資訊與準備 | 畫作／用具 |
-| `04-teacher-works.jpg` | 關於老師 | 畫作 |
+| `04-teacher-portrait.jpg` | 關於老師 | 老師照片（側拍，輕微調整） |
 | `05-moments-1-group-works.jpg` | 我們的寫生時光 1 | 側拍（已調色） |
 | `05-moments-2-windmill.jpg` | 我們的寫生時光 2 | 側拍（已調色） |
 | `05-moments-3-handout.jpg` | 我們的寫生時光 3 | 側拍（已調色） |
