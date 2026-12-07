@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MO 繪畫寫生工作坊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and warm: a small workshop page for current students, few words
+   IDEA the teacher's own hand-painted postage stamps: every photo sits in a perforated stamp frame
+   PICTURE hero: three stamp-framed paintings held up against the real scenes, laid across a sky-blue field
+   COLOUR white paper, navy ink, sky blue field from the paintings, ochre for the early-bird price, kraft pink band for course info
+   TYPE Noto Serif TC 900 for titles, Noto Sans TC for text
+   LAYOUT title across the top of the blue field, three stamps in a row beneath; sections stack as full-width bands; phone stacks everything */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10151f);--ink:light-dark(#1c2638,#e9edf5);--mute:light-dark(#5a6475,#a7b0c0);
+--sky:light-dark(#2b63c9,#17305e);--skyInk:#ffffff;--line:light-dark(#e3e6ec,#283041);
+--kraft:light-dark(#f2ded6,#2b211f);--ochre:light-dark(#b7790a,#f2bb45);--paper:light-dark(#ffffff,#f4f1ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:900}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;margin-bottom:10px}
+h3{font-size:20px;font-weight:700;margin:14px 0 4px}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.in{max-width:1120px;margin:0 auto}
+.lead{color:var(--mute);max-width:36em}
+/* stamp frame */
+.st{filter:drop-shadow(0 6px 10px rgba(10,20,40,.18))}
+.st>div{--r:6px;background:var(--paper);padding:calc(2*var(--r));
+ -webkit-mask:radial-gradient(var(--r),#0000 98%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));
+ mask:radial-gradient(var(--r),#0000 98%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
+.st img{width:100%;aspect-ratio:3/4;object-fit:cover}
+/* hero */
+.hero{background:var(--sky);color:var(--skyInk);padding-bottom:clamp(48px,6vw,88px)}
+.brand{font-size:15px;font-weight:500;opacity:.9;margin-bottom:18px}
+.hero p.sub{font-size:clamp(17px,1.8vw,20px);margin-top:14px;max-width:30em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:20px}
+.facts span{border:1.5px solid rgba(255,255,255,.55);border-radius:20px;padding:4px 14px;font-size:15px;white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:24px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;border:2px solid currentColor;cursor:pointer}
+.btn.fill{background:#fff;color:#1d3f86;border-color:#fff}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn[aria-disabled=true]{opacity:.55;cursor:default}
+.btn:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin-top:clamp(32px,5vw,56px);max-width:900px}
+.trio .st:nth-child(1){transform:rotate(-4deg)}
+.trio .st:nth-child(2){transform:rotate(2deg) translateY(18px)}
+.trio .st:nth-child(3){transform:rotate(-1.5deg)}
+.cap{font-size:14px;opacity:.85;margin-top:28px}
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:30px}
+.how p{color:var(--mute)}
+/* info */
+.info{background:var(--kraft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+dl.list{margin:18px 0 0;display:grid;grid-template-columns:4.5em minmax(0,1fr)}
+dl.list dt,dl.list dd{padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);margin:0}
+dl.list dt{font-weight:700}
+.price b{color:var(--ochre);font-size:22px;white-space:nowrap}
+.price s{color:var(--mute);white-space:nowrap}
+.nw{white-space:nowrap}
+.bring{background:var(--bg);border-radius:16px;padding:20px}
+.bring .st img{aspect-ratio:4/3}
+.bring ul{margin:14px 0 0;padding:0;list-style:none}
+.bring li{padding:8px 0;border-top:1px solid var(--line)}
+.bring li b{display:inline-block;width:5em}
+/* teacher */
+.tea{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tea ul{margin:14px 0 18px;padding-left:1.2em}
+.tea li{margin:6px 0}
+/* gallery */
+.galhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.nav{display:flex;gap:8px}
+.nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.nav button:hover{border-color:var(--ink)}
+.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 4px 18px;margin-top:6px;scrollbar-width:thin}
+.gal .st{flex:0 0 min(72%,300px);scroll-snap-align:start}
+.gal .st.w{flex-basis:min(88%,420px)}
+.gal .st.w img{aspect-ratio:4/3}
+/* signup */
+.sign{background:var(--sky);color:#fff;text-align:left}
+.sign .cta .btn{border-color:#fff}
+.sign p{max-width:34em;margin-top:8px}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.how .st{max-width:340px}.cols,.tea{grid-template-columns:minmax(0,1fr)}.tea .st{max-width:280px}}
+@media(max-width:600px){.trio{gap:10px}.trio .st>div{--r:4px}.facts span{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div class="brand">MO 繪畫寫生工作坊</div>
+  <h1>一個週六上午，<br>把眼前的風景畫下來</h1>
+  <p class="sub">在清大校園，老師陪你一步一步看懂畫面、完成一張自己的作品。零基礎也可以。</p>
+  <div class="facts"><span>1/9（六）、1/16（六）</span><span>10:00–13:00</span><span>國立清華大學</span><span>每場 10 人</span></div>
+  <div class="cta"><a class="btn fill" href="#info">看課程資訊</a><a class="btn" href="#signup">報名方式</a></div>
+  <div class="trio">
+   <div class="st"><div><img src="img/matterhorn.jpg" alt="老師手繪的郵票畫，對照真實的馬特洪峰湖景"></div></div>
+   <div class="st"><div><img src="img/nice-street.jpg" alt="老師手繪的街景寫生，對照尼斯老街的黃色建築"></div></div>
+   <div class="st"><div><img src="img/lake.jpg" alt="老師手繪的湖景寫生，對照真實的湖與山"></div></div>
+  </div>
+  <p class="cap">老師的寫生作品，和眼前真實的風景。</p>
+ </div>
+</header>
+
+<section class="band">
+ <div class="in">
+  <h2>老師怎麼陪你畫</h2>
+  <p class="lead">不用擔心畫得好不好，這是一段專心、放鬆，屬於自己的畫畫時間。</p>
+  <div class="how">
+   <div><div class="st"><div><img src="img/one-on-one.jpg" alt="老師坐在學生旁邊，看著速寫本給建議" loading="lazy"></div></div>
+    <h3>一一看你的畫</h3><p>老師會走到每個人身邊，看你的畫，給你當下最需要的建議。</p></div>
+   <div><div class="st"><div><img src="img/composition.jpg" alt="學生參考構圖講義，在郵票形狀的紙上打草稿" loading="lazy"></div></div>
+    <h3>循序漸進</h3><p>從「怎麼看」慢慢到「怎麼畫」，每一步都有老師示範。</p></div>
+   <div><div class="st"><div><img src="img/outdoor-guide.jpg" alt="戶外寫生時，老師指著風景向學員講解" loading="lazy"></div></div>
+    <h3>照你的程度和風格</h3><p>初學者先抓穩構圖，有基礎的一起聊取捨。你喜歡的筆觸，老師會幫你保留。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band info" id="info">
+ <div class="in cols">
+  <div>
+   <h2>課程資訊</h2>
+   <dl class="list">
+    <dt>日期</dt><dd><span class="nw">2027/1/9（六）</span>、<span class="nw">1/16（六）</span>，擇一場</dd>
+    <dt>時間</dt><dd class="nw">10:00–13:00</dd>
+    <dt>集合</dt><dd>清大小吃部 7-11 外面座位區</dd>
+    <dt>費用</dt><dd class="price"><b>$900</b> 早鳥價（12/31 前報名）<br><s>原價 $1,000</s></dd>
+    <dt>名額</dt><dd>每場 10 人，小班制</dd>
+    <dt>程度</dt><dd>零基礎也可以</dd>
+    <dt>雨天</dt><dd>移到有遮蔽的騎樓、迴廊，或延期改期</dd>
+   </dl>
+  </div>
+  <div class="bring">
+   <div class="st"><div><img src="img/tools.jpg" alt="攜帶式水彩盒、水彩筆、代針筆和線稿" loading="lazy"></div></div>
+   <h3>準備物品</h3>
+   <ul>
+    <li><b>活動提供</b>紙張</li>
+    <li><b>請自備</b>鉛筆、代針筆、水彩用具</li>
+   </ul>
+   <p class="lead" style="margin-top:10px">手邊沒有用具也沒關係，需要租借或購買都可以私訊老師。</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in tea">
+  <div class="st"><div><img src="img/works.jpg" alt="老師的一組郵票寫生作品，攤在山上的岩石上" loading="lazy"></div></div>
+  <div>
+   <h2>關於老師</h2>
+   <ul>
+    <li>從國小到高中一路就讀美術班，大學畢業於新竹教育大學藝術設計系（現國立清華大學藝術與設計學系），累積了深厚紮實的繪畫底子。</li>
+    <li>2014 年以作品《平凡的價值》榮獲新竹美展水墨膠彩類首獎，並由新竹美術館典藏。</li>
+    <li>投入繪畫教學超過 10 年，擅長依照每位學生的程度與風格，一步步引導。</li>
+   </ul>
+   <a class="btn dark" href="https://www.instagram.com/monmoreart/" target="_blank" rel="noopener">看更多作品 IG</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="in">
+  <div class="galhead"><div><h2>過往活動</h2><p class="lead">戶外寫生、室內練習，大家一起畫畫的樣子。</p></div>
+   <div class="nav"><button type="button" id="prev" aria-label="上一張">←</button><button type="button" id="next" aria-label="下一張">→</button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="過往活動照片">
+   <div class="st w"><div><img src="img/group-works.jpg" alt="老師和學員拿著各自的寫生本合照" loading="lazy"></div></div>
+   <div class="st"><div><img src="img/group-windmill.jpg" alt="學員在海邊風車下準備寫生" loading="lazy"></div></div>
+   <div class="st"><div><img src="img/handout.jpg" alt="老師用講義說明樹的畫法" loading="lazy"></div></div>
+   <div class="st"><div><img src="img/student.jpg" alt="學員看著講義練習構圖草稿" loading="lazy"></div></div>
+   <div class="st w"><div><img src="img/nice-stamps.jpg" alt="鋼筆淡彩的郵票街景作品和水彩盒" loading="lazy"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sign" id="signup">
+ <div class="in">
+  <h2>報名方式</h2>
+  <p>報名表單即將開放。想先預留名額，或對課程有任何問題，歡迎到 IG 私訊老師。</p>
+  <div class="cta">
+   <a class="btn fill" id="form" aria-disabled="true">報名表單即將開放</a>
+   <a class="btn" href="https://www.instagram.com/monmoreart/" target="_blank" rel="noopener">IG 私訊老師</a>
+   <a class="btn" href="https://linktr.ee/moandmoreart" target="_blank" rel="noopener">所有連結</a>
+  </div>
+ </div>
+</section>
+
+<footer><span>MO 繪畫寫生工作坊</span><span>IG：@monmoreart</span></footer>
+
+<script>
+{
+const FORM_URL='';
+const f=document.getElementById('form');
+if(FORM_URL){f.href=FORM_URL;f.target='_blank';f.rel='noopener';f.removeAttribute('aria-disabled');f.textContent='填寫報名表單'}
+const g=document.getElementById('gal');
+const step=d=>{const it=g.querySelector('.st');const w=it?it.getBoundingClientRect().width+22:300;g.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+}
+</script>
+</body>
+</html>
