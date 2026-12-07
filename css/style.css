@@ -155,6 +155,8 @@ h3{font-size:19px;margin:16px 0 4px}
 .pick .w{display:flex;flex-direction:column}
 .pick .dd{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:.04em}
 .pick .tt{font-size:13px;color:var(--mute)}
+.pick .price{margin-top:4px}
+.pick .price b{font-size:22px}
 .card .pick .btn.sm{margin:0;align-self:center;min-height:40px;padding:0 18px;flex:none}
 .price{margin-top:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .price b{font-family:var(--en);font-weight:600;font-size:30px;color:var(--gold);line-height:1}
