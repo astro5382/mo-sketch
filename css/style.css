@@ -86,7 +86,7 @@ h3{font-size:19px;margin:16px 0 4px}
   mask:radial-gradient(var(--r),#0000 98%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
 .st img{width:100%;aspect-ratio:3/4;object-fit:cover}
 
-/* 5.4 側拍 = 相片框（.ph）：微圓角 + 內縮細金線。照片放 img/adj/（已調色） */
+/* 5.4 側拍 = 相片框（.ph）：微圓角 + 內縮細金線。照片放 photos/（已調色），檔名規則見 DESIGN.md */
 .ph{position:relative;border-radius:3px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
 .ph::after{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--gold-light) 75%,transparent);pointer-events:none}
 .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
