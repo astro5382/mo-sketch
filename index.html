@@ -6,286 +6,128 @@
 <title>MO 繪畫寫生工作坊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday and warm: a small workshop page for current students, few words
-   IDEA the teacher's own hand-painted postage stamps: every photo sits in a perforated stamp frame
-   PICTURE hero: three stamp-framed paintings held up against the real scenes, laid across a sky-blue field
-   COLOUR white paper, navy ink, sky blue field from the paintings, ochre for the early-bird price, kraft pink band for course info
-   TYPE Noto Serif TC 900 for titles, Noto Sans TC for text
-   LAYOUT title across the top of the blue field, three stamps in a row beneath; sections stack as full-width bands; phone stacks everything */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#10151f);--ink:light-dark(#1c2638,#e9edf5);--mute:light-dark(#5a6475,#a7b0c0);
---sky:light-dark(#2b63c9,#17305e);--skyInk:#ffffff;--line:light-dark(#e3e6ec,#283041);
---kraft:light-dark(#f2ded6,#2b211f);--ochre:light-dark(#b7790a,#f2bb45);--paper:light-dark(#ffffff,#f4f1ea)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
-h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5.4vw,56px);font-weight:900}
-h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;margin-bottom:10px}
-h3{font-size:20px;font-weight:700;margin:14px 0 4px}
-p{margin:0}
-a{color:inherit}
-.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
-.in{max-width:1120px;margin:0 auto}
-.lead{color:var(--mute);max-width:36em}
-/* stamp frame */
-.st{filter:drop-shadow(0 6px 10px rgba(10,20,40,.18))}
-.st>div{--r:6px;background:var(--paper);padding:calc(2*var(--r));
- -webkit-mask:radial-gradient(var(--r),#0000 98%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));
- mask:radial-gradient(var(--r),#0000 98%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
-.st img{width:100%;aspect-ratio:3/4;object-fit:cover}
-/* hero */
-.hero{background:var(--sky);color:var(--skyInk);padding-bottom:clamp(48px,6vw,88px)}
-.brand{font-size:15px;font-weight:500;opacity:.9;margin-bottom:18px}
-.hero p.sub{font-size:clamp(17px,1.8vw,20px);margin-top:14px;max-width:30em}
-.facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:20px}
-.facts span{border:1.5px solid rgba(255,255,255,.55);border-radius:20px;padding:4px 14px;font-size:15px;white-space:nowrap}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:24px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;border:2px solid currentColor;cursor:pointer}
-.btn.fill{background:#fff;color:#1d3f86;border-color:#fff}
-.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn[aria-disabled=true]{opacity:.55;cursor:default}
-.btn:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin-top:clamp(32px,5vw,56px);max-width:900px}
-.trio .st:nth-child(1){transform:rotate(-4deg)}
-.trio .st:nth-child(2){transform:rotate(2deg) translateY(18px)}
-.trio .st:nth-child(3){transform:rotate(-1.5deg)}
-.cap{font-size:14px;opacity:.85;margin-top:28px}
-/* how */
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:30px}
-.how p{color:var(--mute)}
-/* info */
-.info{background:var(--kraft)}
-.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-dl.list{margin:18px 0 0;display:grid;grid-template-columns:4.5em minmax(0,1fr)}
-dl.list dt,dl.list dd{padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);margin:0}
-dl.list dt{font-weight:700}
-.price b{color:var(--ochre);font-size:22px;white-space:nowrap}
-.price s{color:var(--mute);white-space:nowrap}
-.nw{white-space:nowrap}
-.sess{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
-.card{background:var(--bg);border-radius:16px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;scroll-margin-top:16px}
-.card:target{outline:3px solid var(--ochre);outline-offset:2px}
-.card .top{display:flex;justify-content:space-between;align-items:start;gap:10px}
-.card .d{font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;line-height:1.2}
-.card .t{font-weight:700}
-.card .m{color:var(--mute);font-size:15px}
-.card .m a{text-underline-offset:3px}
-.tag{flex:none;font-size:13px;font-weight:700;border-radius:12px;padding:2px 10px;background:color-mix(in srgb,var(--sky) 14%,transparent);color:var(--ink)}
-.tag.full,.tag.soon{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--mute)}
-.card .price{margin-top:4px}
-.card .btn{margin-top:10px;align-self:start;min-height:42px;padding:8px 18px;font-size:15px}
-.card.past{opacity:.8}
-.empty{margin-top:20px;color:var(--mute)}
-details.past{margin-top:22px}
-details.past summary{cursor:pointer;font-weight:700}
-details.past ul{margin:10px 0 0;padding-left:1.2em;color:var(--mute)}
-.bring{background:var(--bg);border-radius:16px;padding:20px}
-.bring .st img{aspect-ratio:4/3}
-.bring ul{margin:14px 0 0;padding:0;list-style:none}
-.bring li{padding:8px 0;border-top:1px solid var(--line)}
-.bring li b{display:inline-block;width:5em}
-/* teacher */
-.tea{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.tea ul{margin:14px 0 18px;padding-left:1.2em}
-.tea li{margin:6px 0}
-/* gallery */
-.galhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
-.nav{display:flex;gap:8px}
-.nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
-.nav button:hover{border-color:var(--ink)}
-.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 4px 18px;margin-top:6px;scrollbar-width:thin}
-.gal .st{flex:0 0 min(72%,300px);scroll-snap-align:start}
-.gal .st.w{flex-basis:min(88%,420px)}
-.gal .st.w img{aspect-ratio:4/3}
-/* signup */
-.sign{background:var(--sky);color:#fff;text-align:left}
-.sign .cta .btn{border-color:#fff}
-.sign p{max-width:34em;margin-top:8px}
-footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
-@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.how .st{max-width:340px}.cols,.tea{grid-template-columns:minmax(0,1fr)}.tea .st{max-width:280px}}
-@media(max-width:600px){.trio{gap:10px}.trio .st>div{--r:4px}.facts span{font-size:14px}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="nav"><div class="in"><a class="logo" href="#">MO<small>MONMOREART</small></a>
+ <nav><a href="#features">課程特色</a><a href="#info">近期課程</a><a href="#teacher">關於老師</a><a href="#faq">常見問題</a><a href="#signup">報名</a></nav></div></div>
 
 <header class="band hero">
  <div class="in">
-  <div class="brand">MO 繪畫寫生工作坊</div>
-  <h1>一個週六上午，<br>把眼前的風景畫下來</h1>
-  <p class="sub">走到戶外，老師陪你一步一步看懂畫面、完成一張自己的作品。零基礎也可以。</p>
-  <div class="facts" id="facts"><span>週六上午</span><span>半天 3 小時</span><span>小班制</span><span>零基礎可</span></div>
-  <div class="cta"><a class="btn fill" href="#info">看近期場次</a><a class="btn" href="#signup">報名方式</a></div>
-  <div class="trio">
+  <div>
+   <div class="eyebrow">Outdoor Sketching · 成人寫生</div>
+   <p class="en tag">A story best told in person.</p>
+   <h1><span class="nw">用畫筆觀察世界，</span><br><span class="nw">把喜歡的風景畫下來。</span></h1>
+   <p class="sub" style="margin-top:16px">從觀察、構圖到色彩表現，跟著老師循序漸進地學習，在日常風景中享受繪畫的樂趣。</p>
+   <div class="facts"><span>戶外寫生</span><span>3 小時</span><span>小班教學</span><span>無須繪畫基礎</span></div>
+   <div class="cta"><a class="btn gold" href="#info">探索近期課程</a><a class="btn ghost" href="#features">了解課程特色</a></div>
+   <p class="next" id="next" hidden></p>
+  </div>
+  <div class="table">
+   <div class="st"><div><img src="img/lake.jpg" alt="老師手繪的湖景寫生，對照真實的湖與山"></div></div>
    <div class="st"><div><img src="img/matterhorn.jpg" alt="老師手繪的郵票畫，對照真實的馬特洪峰湖景"></div></div>
    <div class="st"><div><img src="img/nice-street.jpg" alt="老師手繪的街景寫生，對照尼斯老街的黃色建築"></div></div>
-   <div class="st"><div><img src="img/lake.jpg" alt="老師手繪的湖景寫生，對照真實的湖與山"></div></div>
+   <span class="note en">— painting by Mo</span>
   </div>
-  <p class="cap">老師的寫生作品，和眼前真實的風景。</p>
  </div>
 </header>
 
-<section class="band">
+<section class="band" id="features">
  <div class="in">
-  <h2>老師怎麼陪你畫</h2>
-  <p class="lead">不用擔心畫得好不好，這是一段專心、放鬆，屬於自己的畫畫時間。</p>
+  <div class="head"><div class="eyebrow">Why MO</div><h2>不只是一起畫畫，<br>更是學會如何畫畫。</h2><p class="lead">無論是第一次接觸繪畫，或是希望精進技巧，都能找到適合自己的學習方式。</p></div>
   <div class="how">
-   <div><div class="st"><div><img src="img/one-on-one.jpg" alt="老師坐在學生旁邊，看著速寫本給建議" loading="lazy"></div></div>
-    <h3>一一看你的畫</h3><p>老師會走到每個人身邊，看你的畫，給你當下最需要的建議。</p></div>
-   <div><div class="st"><div><img src="img/composition.jpg" alt="學生參考構圖講義，在郵票形狀的紙上打草稿" loading="lazy"></div></div>
-    <h3>循序漸進</h3><p>從「怎麼看」慢慢到「怎麼畫」，每一步都有老師示範。</p></div>
-   <div><div class="st"><div><img src="img/outdoor-guide.jpg" alt="戶外寫生時，老師指著風景向學員講解" loading="lazy"></div></div>
-    <h3>照你的程度和風格</h3><p>初學者先抓穩構圖，有基礎的一起聊取捨。你喜歡的筆觸，老師會幫你保留。</p></div>
+   <div><div class="ph"><img src="img/adj/composition.jpg" alt="學生參考構圖講義，在郵票形狀的紙上打草稿" loading="lazy"></div>
+    <span class="no">01</span><h3>系統式引導，讓繪畫變得清楚簡單</h3><p>從觀察、構圖、線條到色彩，把複雜的風景拆解成容易理解的步驟，初學者也能掌握繪畫的方法。</p></div>
+   <div><div class="ph"><img src="img/adj/one-on-one.jpg" alt="老師坐在學生旁邊，看著速寫本給建議" loading="lazy"></div>
+    <span class="no">02</span><h3>小班教學，提供個別指導</h3><p>老師掌握每位學員的學習狀況，針對繪畫過程中遇到的問題，給予即時且具體的建議。</p></div>
+   <div><div class="ph"><img src="img/adj/outdoor-guide.jpg" alt="戶外寫生時，老師指著風景向學員講解" loading="lazy"></div>
+    <span class="no">03</span><h3>因材施教，發展個人風格</h3><p>依照不同程度與創作喜好調整教學方式，在建立繪畫能力的同時，鼓勵你探索自己的表現風格。</p></div>
   </div>
  </div>
 </section>
 
 <section class="band info" id="info">
- <div class="in cols">
-  <div>
-   <h2>近期場次</h2>
-   <p class="lead">每場人數不多，喜歡哪一場就報哪一場。</p>
-   <div class="sess" id="sess" aria-live="polite"><p class="empty">場次載入中…</p></div>
-   <details class="past" id="past" hidden><summary>過往場次</summary><ul></ul></details>
-  </div>
-  <div class="bring">
-   <div class="st"><div><img src="img/tools.jpg" alt="攜帶式水彩盒、水彩筆、代針筆和線稿" loading="lazy"></div></div>
-   <h3>每場都一樣</h3>
-   <ul>
-    <li><b>活動提供</b>紙張</li>
-    <li><b>請自備</b><span id="bringTxt">鉛筆、代針筆、水彩用具</span></li>
-    <li><b>程度</b>零基礎也可以</li>
-    <li><b>雨天</b>移到有遮蔽的騎樓、迴廊，或延期改期</li>
-   </ul>
-   <p class="lead" style="margin-top:10px">手邊沒有用具也沒關係，需要租借或購買都可以私訊老師。</p>
+ <div class="in">
+  <div class="head"><div class="eyebrow">Upcoming</div><h2>近期寫生課程</h2><p class="lead">跟著老師走訪不同的風景，在寫生中學習觀察與繪畫。每場獨立開課，可自由選擇喜歡的場次。</p></div>
+  <div class="cols">
+   <div>
+    <div class="sess" id="sess" aria-live="polite"><p class="empty">場次載入中…</p></div>
+    <details class="past" id="past" hidden><summary>過往課程</summary><ul></ul></details>
+   </div>
+   <div class="bring">
+    <div class="st"><div><img src="img/tools.jpg" alt="攜帶式水彩盒、水彩筆、代針筆和線稿" loading="lazy"></div></div>
+    <h3>課程資訊與準備</h3>
+    <dl>
+     <div><dt>適合對象</dt><dd>無須繪畫基礎，歡迎不同程度的學員參加</dd></div>
+     <div><dt>課程材料</dt><dd>由工作坊提供繪畫用紙</dd></div>
+     <div><dt>自備用具</dt><dd id="bringTxt">鉛筆、代針筆、水彩用具</dd></div>
+     <div><dt>用具租借</dt><dd>尚未準備用具，可提前私訊老師詢問租借或購買方式</dd></div>
+     <div><dt>雨天安排</dt><dd>視天候調整至有遮蔽的寫生地點，或另行通知延期</dd></div>
+    </dl>
+   </div>
   </div>
  </div>
 </section>
 
-<section class="band">
+<section class="band" id="teacher">
  <div class="in tea">
   <div class="st"><div><img src="img/works.jpg" alt="老師的一組郵票寫生作品，攤在山上的岩石上" loading="lazy"></div></div>
   <div>
-   <h2>關於老師</h2>
-   <ul>
-    <li>從國小到高中一路就讀美術班，大學畢業於新竹教育大學藝術設計系（現國立清華大學藝術與設計學系），累積了深厚紮實的繪畫底子。</li>
-    <li>2014 年以作品《平凡的價值》榮獲新竹美展水墨膠彩類首獎，並由新竹美術館典藏。</li>
-    <li>投入繪畫教學超過 10 年，擅長依照每位學生的程度與風格，一步步引導。</li>
-   </ul>
-   <a class="btn dark" href="https://www.instagram.com/monmoreart/" target="_blank" rel="noopener">看更多作品 IG</a>
+   <div class="head" style="margin-bottom:20px"><div class="eyebrow">About Mo</div><h2>關於老師</h2></div>
+   <blockquote>讓繪畫成為每個人都能享受的日常。</blockquote>
+   <p class="bio">從國小到高中就讀美術班，畢業於新竹教育大學藝術設計系（現國立清華大學藝術與設計學系），擁有紮實的繪畫與藝術創作背景。</p>
+   <p class="bio">投入繪畫教學超過 10 年，擅長將複雜的繪畫觀念轉化為清楚、容易理解的學習步驟，並依照每位學員的程度與創作喜好，提供適合的學習方式。</p>
+   <p class="bio">相信繪畫不只是技巧的累積，更是一種觀察世界、感受生活與表達自我的方式。</p>
+   <div class="stats">
+    <div><b>10+</b><span>年繪畫教學經驗</span></div>
+    <div><b>首獎</b><span>2014 新竹美展<br>水墨膠彩類</span></div>
+    <div><b>典藏</b><span>《平凡的價值》<br>新竹美術館</span></div>
+   </div>
+   <a class="btn ink" href="https://www.instagram.com/monmoreart/" target="_blank" rel="noopener">探索更多老師的作品</a>
   </div>
  </div>
 </section>
 
 <section class="band" style="padding-top:0">
  <div class="in">
-  <div class="galhead"><div><h2>過往活動</h2><p class="lead">戶外寫生、室內練習，大家一起畫畫的樣子。</p></div>
-   <div class="nav"><button type="button" id="prev" aria-label="上一張">←</button><button type="button" id="next" aria-label="下一張">→</button></div></div>
+  <div class="galhead"><div class="head" style="margin-bottom:22px"><div class="eyebrow">Moments</div><h2>我們的寫生時光</h2><p class="lead">從街道、建築到自然風景，每一次寫生都是不同的觀察練習。一起學習、交流，在畫紙上留下各自眼中的風景。</p></div>
+   <div class="arrows"><button type="button" id="prev" aria-label="上一張">←</button><button type="button" id="next" aria-label="下一張">→</button></div></div>
   <div class="gal" id="gal" tabindex="0" aria-label="過往活動照片">
-   <div class="st w"><div><img src="img/group-works.jpg" alt="老師和學員拿著各自的寫生本合照" loading="lazy"></div></div>
-   <div class="st"><div><img src="img/group-windmill.jpg" alt="學員在海邊風車下準備寫生" loading="lazy"></div></div>
-   <div class="st"><div><img src="img/handout.jpg" alt="老師用講義說明樹的畫法" loading="lazy"></div></div>
-   <div class="st"><div><img src="img/student.jpg" alt="學員看著講義練習構圖草稿" loading="lazy"></div></div>
+   <div class="ph w"><img src="img/adj/group-works.jpg" alt="老師和學員拿著各自的寫生本合照" loading="lazy"></div>
+   <div class="ph"><img src="img/adj/group-windmill.jpg" alt="學員在海邊風車下準備寫生" loading="lazy"></div>
+   <div class="ph"><img src="img/adj/handout.jpg" alt="老師用講義說明樹的畫法" loading="lazy"></div>
+   <div class="ph"><img src="img/adj/student.jpg" alt="學員看著講義練習構圖草稿" loading="lazy"></div>
    <div class="st w"><div><img src="img/nice-stamps.jpg" alt="鋼筆淡彩的郵票街景作品和水彩盒" loading="lazy"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+ <div class="in">
+  <div class="head"><div class="eyebrow">FAQ</div><h2>常見問題</h2></div>
+  <div class="faq">
+   <details><summary>完全沒有畫畫經驗，可以參加嗎？</summary><p>可以。課程從觀察與構圖開始，一步一步帶到上色，老師也會依照你的程度調整引導方式。</p></details>
+   <details><summary>每次課程的學習內容都一樣嗎？</summary><p>不一樣。每場的寫生地點與學習重點不同，詳細內容請看各場次的課程卡片，歡迎重複參加。</p></details>
+   <details><summary>沒有繪畫用具怎麼辦？</summary><p>繪畫用紙由工作坊提供。鉛筆、代針筆與水彩用具若尚未準備，可提前私訊老師詢問租借或購買方式。</p></details>
+   <details><summary>下雨怎麼辦？</summary><p>視天候狀況調整至有遮蔽的寫生地點，或另行通知延期。</p></details>
   </div>
  </div>
 </section>
 
 <section class="band sign" id="signup">
  <div class="in">
-  <h2>報名方式</h2>
-  <p>每一場的報名按鈕都在場次卡片上。想先預留名額，或對課程有任何問題，歡迎到 IG 私訊老師。</p>
+  <span class="en">See you outdoors.</span>
+  <h2>下一次寫生，一起來畫畫吧！</h2>
+  <p>無論是想開始學習繪畫、精進技巧，或是為生活留下一段創作時間，都歡迎加入。選擇喜歡的場次即可報名，課程或用具相關問題，歡迎透過 Instagram 與老師聯繫。</p>
   <div class="cta">
-   <a class="btn fill" href="#info">看近期場次</a>
-   <a class="btn" href="https://www.instagram.com/monmoreart/" target="_blank" rel="noopener">IG 私訊老師</a>
-   <a class="btn" href="https://linktr.ee/moandmoreart" target="_blank" rel="noopener">所有連結</a>
+   <a class="btn gold" href="#info">探索近期課程</a>
+   <a class="btn ghost" href="https://www.instagram.com/monmoreart/" target="_blank" rel="noopener">IG 私訊諮詢</a>
   </div>
  </div>
 </section>
+<footer><span>MO 繪畫寫生工作坊 · 新竹・竹北</span><span><a href="https://www.instagram.com/monmoreart/" target="_blank" rel="noopener">IG @monmoreart</a>　·　<a href="https://linktr.ee/moandmoreart" target="_blank" rel="noopener">所有連結</a></span></footer>
 
-<footer><span>MO 繪畫寫生工作坊</span><span>IG：@monmoreart</span></footer>
-
-<script>
-{
-/* 場次資料：Google 試算表「場次」分頁。新增一列 = 新增一場 */
-const SHEET='11lD9hkzOOHXTEJPfszp-Enge6zkDlj9p3l9YwWxehmY';
-const SOURCES=[
- `https://docs.google.com/spreadsheets/d/${SHEET}/export?format=csv&gid=0`,
- `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('場次')}`];
-const IG='https://www.instagram.com/monmoreart/';
-/* 讀不到試算表時顯示的備用資料 */
-const FALLBACK=[
- {日期:'2027-01-09',時間:'10:00–13:00',活動名稱:'清大校園寫生',地點:'國立清華大學',集合點:'清大小吃部 7-11 外面座位區',原價:'1000',早鳥價:'900',早鳥截止:'2026-12-31',名額:'10',自備物品:'鉛筆、代針筆、水彩用具',狀態:'報名中'},
- {日期:'2027-01-16',時間:'10:00–13:00',活動名稱:'清大校園寫生',地點:'國立清華大學',集合點:'清大小吃部 7-11 外面座位區',原價:'1000',早鳥價:'900',早鳥截止:'2026-12-31',名額:'10',自備物品:'鉛筆、代針筆、水彩用具',狀態:'報名中'}];
-const WD='日一二三四五六';
-const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
-const day=v=>{const m=String(v||'').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
-const num=v=>{const n=String(v||'').replace(/[^\d]/g,'');return n?+n:null};
-const money=n=>'$'+n.toLocaleString('en-US');
-const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
-const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'';
-function csv(t){const rows=[];let r=[],f='',q=false;
- for(let i=0;i<t.length;i++){const c=t[i];
-  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
-  else if(c=='"')q=true;else if(c==','){r.push(f);f=''}
-  else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}
-  else f+=c}
- if(f||r.length){r.push(f);rows.push(r)}
- const h=(rows.shift()||[]).map(x=>x.trim());
- return rows.map(x=>Object.fromEntries(h.map((k,i)=>[k,(x[i]||'').trim()])))}
-async function load(){
- for(const u of SOURCES){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;
-  const rows=csv(await r.text());if(rows.length&&'日期' in rows[0])return rows}catch(e){}}
- return FALLBACK}
-function card(s,today){
- const c=el('article','card');c.id=s.iso;
- const top=el('div','top');const d=el('div','d',`${s.d.getFullYear()}/${md(s.d)}（${WD[s.d.getDay()]}）`);
- const st=s.狀態||'報名中';const tag=el('span','tag'+(st=='已額滿'?' full':st=='即將開放'?' soon':''),st);
- top.append(d,tag);c.append(top);
- if(s.活動名稱)c.append(el('div','t',s.活動名稱));
- const meta=[s.時間,s.名額&&`每場 ${s.名額} 人`].filter(Boolean).join('・');if(meta)c.append(el('div','m',meta));
- if(s.地點||s.集合點){const m=el('div','m');m.append((s.地點||'')+(s.集合點?`｜集合：${s.集合點}`:''));
-  const mu=safeUrl(s.地圖連結);if(mu){const a=el('a','','地圖');a.href=mu;a.target='_blank';a.rel='noopener';m.append(' ',a)}c.append(m)}
- const full=num(s.原價),eb=num(s.早鳥價),dl=day(s.早鳥截止);
- if(full||eb){const p=el('div','price');
-  if(eb&&full&&eb<full&&(!dl||today<=dl)){p.append(el('b','',money(eb)),` 早鳥價${dl?`（${md(dl)} 前報名）`:''} `,el('s','',`原價 ${money(full)}`))}
-  else p.append(el('b','',money(full||eb)));c.append(p)}
- if(s.自備物品)c.append(el('div','m',`請自備：${s.自備物品}`));
- if(s.備註)c.append(el('div','m',s.備註));
- const b=el('a','btn dark');const link=safeUrl(s.報名連結);
- if(st=='報名中'){if(link){b.href=link;b.textContent='填寫報名表單'}else{b.href=IG;b.textContent='IG 私訊報名'}b.target='_blank';b.rel='noopener'}
- else{b.setAttribute('aria-disabled','true');b.textContent=st=='已額滿'?'已額滿':'報名即將開放'}
- c.append(b);return c}
-(async()=>{
- const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
- const all=(await load()).map(s=>({...s,d:day(s.日期)})).filter(s=>s.d&&s.狀態!=='隱藏')
-  .map(s=>({...s,iso:`${s.d.getFullYear()}-${String(s.d.getMonth()+1).padStart(2,'0')}-${String(s.d.getDate()).padStart(2,'0')}`}))
-  .sort((a,b)=>a.d-b.d);
- const up=all.filter(s=>s.d>=today),past=all.filter(s=>s.d<today).reverse();
- const box=document.getElementById('sess');box.textContent='';
- if(up.length)up.forEach(s=>box.append(card(s,today)));
- else{const p=el('p','empty','目前還沒有新的場次，下一場確定後會公布在這裡，也會在 IG 通知大家。');box.append(p)}
- if(past.length){const det=document.getElementById('past'),ul=det.querySelector('ul');det.hidden=false;
-  det.querySelector('summary').textContent=`過往場次（${past.length}）`;
-  past.forEach(s=>ul.append(el('li','',`${s.iso.replace(/-/g,'/')}　${s.活動名稱||''}${s.地點?'｜'+s.地點:''}`)))}
- /* hero：用最近一場的資訊 */
- if(up.length){const n=up[0],same=up.filter(s=>s.地點===n.地點&&s.時間===n.時間);
-  const f=document.getElementById('facts');f.textContent='';
-  [same.slice(0,3).map(s=>`${md(s.d)}（${WD[s.d.getDay()]}）`).join('、'),n.時間,n.地點,n.名額&&`每場 ${n.名額} 人`]
-   .filter(Boolean).forEach(x=>f.append(el('span','',x)));
-  if(n.自備物品)document.getElementById('bringTxt').textContent=n.自備物品}
- if(location.hash.length>1){const tg=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(tg)tg.scrollIntoView()}
-})();
-const g=document.getElementById('gal');
-const step=d=>{const it=g.querySelector('.st');const w=it?it.getBoundingClientRect().width+22:300;g.scrollBy({left:d*w,behavior:'smooth'})};
-document.getElementById('prev').addEventListener('click',()=>step(-1));
-document.getElementById('next').addEventListener('click',()=>step(1));
-g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
-}
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>
