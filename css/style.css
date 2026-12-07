@@ -193,7 +193,7 @@ footer{background:var(--teal-dark);color:color-mix(in srgb,var(--on-dark) 60%,tr
 @media(max-width:860px){
   .hero .in,.cols,.tea,.how{grid-template-columns:minmax(0,1fr)}
   .table{justify-self:center;max-width:420px}
-  .tea>.st{max-width:300px}
+  .tea>.st,.tea>.ph{max-width:300px}
   .stats b{font-size:24px}
   .nav nav{display:none}
 }
