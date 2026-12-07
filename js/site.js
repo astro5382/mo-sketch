@@ -1,0 +1,79 @@
+/* MO 繪畫寫生工作坊 — 場次資料與互動
+   場次來自 Google 試算表「場次」分頁：新增一列 = 新增一場，不需要改這個檔案。
+   試算表換了，只要改下面的 SHEET。 */
+(()=>{
+/* 場次資料：Google 試算表「場次」分頁。新增一列 = 新增一場 */
+const SHEET='11lD9hkzOOHXTEJPfszp-Enge6zkDlj9p3l9YwWxehmY';
+const SOURCES=[
+ `https://docs.google.com/spreadsheets/d/${SHEET}/export?format=csv&gid=0`,
+ `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('場次')}`];
+const IG='https://www.instagram.com/monmoreart/';
+/* 讀不到試算表時顯示的備用資料 */
+const FALLBACK=[
+ {日期:'2027-01-09',時間:'10:00–13:00',活動名稱:'清大成功湖寫生',地點:'國立清華大學',集合點:'清大小吃部 7-11 外面座位區',原價:'1000',早鳥價:'900',早鳥截止:'2026-12-31',名額:'10',自備物品:'鉛筆、代針筆、水彩用具',狀態:'報名中'},
+ {日期:'2027-01-16',時間:'10:00–13:00',活動名稱:'清大成功湖寫生',地點:'國立清華大學',集合點:'清大小吃部 7-11 外面座位區',原價:'1000',早鳥價:'900',早鳥截止:'2026-12-31',名額:'10',自備物品:'鉛筆、代針筆、水彩用具',狀態:'報名中'}];
+const WD='日一二三四五六';
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const day=v=>{const m=String(v||'').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const num=v=>{const n=String(v||'').replace(/[^\d]/g,'');return n?+n:null};
+const money=n=>'$'+n.toLocaleString('en-US');
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'';
+function csv(t){const rows=[];let r=[],f='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','){r.push(f);f=''}
+  else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}
+  else f+=c}
+ if(f||r.length){r.push(f);rows.push(r)}
+ const h=(rows.shift()||[]).map(x=>x.trim());
+ return rows.map(x=>Object.fromEntries(h.map((k,i)=>[k,(x[i]||'').trim()])))}
+async function load(){
+ for(const u of SOURCES){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;
+  const rows=csv(await r.text());if(rows.length&&'日期' in rows[0])return rows}catch(e){}}
+ return FALLBACK}
+function card(s,today){
+ let c=el('article','card');c.id=s.iso;
+ const top=el('div','top');const d=el('div','d',`${md(s.d)}（${WD[s.d.getDay()]}）`);d.append(el('small','',s.d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})));
+ const st=s.狀態||'報名中';const tag=el('span','tag2'+(st=='報名中'?'':' off'),st);
+ top.append(d,tag);c.append(top);const card0=c;c=el('div','body');card0.append(c);
+ if(s.活動名稱)c.append(el('div','t',s.活動名稱));
+ const meta=[s.時間,s.名額&&`每場 ${s.名額} 人`].filter(Boolean).join('・');if(meta)c.append(el('div','m',meta));
+ if(s.地點||s.集合點){const m=el('div','m');m.append((s.地點||'')+(s.集合點?`｜集合：${s.集合點}`:''));
+  const mu=safeUrl(s.地圖連結);if(mu){const a=el('a','','地圖');a.href=mu;a.target='_blank';a.rel='noopener';m.append(' ',a)}c.append(m)}
+ const full=num(s.原價),eb=num(s.早鳥價),dl=day(s.早鳥截止);
+ if(full||eb){const p=el('div','price');
+  if(eb&&full&&eb<full&&(!dl||today<=dl)){p.append(el('b','',money(eb)),el('span','',`早鳥價${dl?`・${md(dl)} 前`:''}`),el('s','',`原價 ${money(full)}`))}
+  else p.append(el('b','',money(full||eb)));c.append(p)}
+ const fx=String(s.學習重點||'').split(/[、\n;；]+/).map(x=>x.trim()).filter(Boolean);
+ if(fx.length){const fb=el('div','focus');fb.append(el('b','','本次學習重點'));const ul=el('ul');fx.forEach(x=>ul.append(el('li','',x)));fb.append(ul);c.append(fb)}
+ if(s.自備物品)c.append(el('div','m',`請自備：${s.自備物品}`));
+ if(s.備註)c.append(el('div','m',s.備註));
+ const b=el('a','btn gold');const link=safeUrl(s.報名連結);
+ if(st=='報名中'){if(link){b.href=link;b.textContent='填寫報名表單'}else{b.href=IG;b.textContent='IG 私訊報名'}b.target='_blank';b.rel='noopener'}
+ else{b.setAttribute('aria-disabled','true');b.textContent=st=='已額滿'?'已額滿':'報名即將開放'}
+ c.append(b);return card0}
+(async()=>{
+ const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+ const all=(await load()).map(s=>({...s,d:day(s.日期)})).filter(s=>s.d&&s.狀態!=='隱藏')
+  .map(s=>({...s,iso:`${s.d.getFullYear()}-${String(s.d.getMonth()+1).padStart(2,'0')}-${String(s.d.getDate()).padStart(2,'0')}`}))
+  .sort((a,b)=>a.d-b.d);
+ const up=all.filter(s=>s.d>=today),past=all.filter(s=>s.d<today).reverse();
+ const box=document.getElementById('sess');box.textContent='';
+ if(up.length)up.forEach(s=>box.append(card(s,today)));
+ else{const p=el('p','empty','新課程規劃中，確定後會公布在這裡，也會在 IG 通知大家。');box.append(p)}
+ if(past.length){const det=document.getElementById('past'),ul=det.querySelector('ul');det.hidden=false;
+  det.querySelector('summary').textContent=`過往場次（${past.length}）`;
+  past.forEach(s=>ul.append(el('li','',`${s.iso.replace(/-/g,'/')}　${s.活動名稱||''}${s.地點?'｜'+s.地點:''}`)))}
+ /* hero：用最近一場的資訊 */
+ if(up.length){const n=up[0];const nx=document.getElementById('next');nx.hidden=false;
+  nx.append('下一堂課　');const a=el('a','',`${md(n.d)}（${WD[n.d.getDay()]}）${n.活動名稱||n.地點||''}`);a.href='#'+n.iso;nx.append(a);
+  if(n.自備物品)document.getElementById('bringTxt').textContent=n.自備物品}
+ if(location.hash.length>1){const tg=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(tg)tg.scrollIntoView()}
+})();
+const g=document.getElementById('gal');
+const step=d=>{const it=g.firstElementChild;const w=it?it.getBoundingClientRect().width+22:300;g.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+})();
