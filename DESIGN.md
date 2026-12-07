@@ -109,6 +109,10 @@
 | `05-moments-3-handout.jpg` | 我們的寫生時光 3 | 側拍（已調色） |
 | `05-moments-4-student.jpg` | 我們的寫生時光 4 | 側拍（已調色） |
 | `05-moments-5-nice-stamps.jpg` | 我們的寫生時光 5 | 畫作 |
+| `05-moments-6-teacher-demo.jpg` | 我們的寫生時光 6 | 側拍（只銳化） |
+| `05-moments-7-hilltop-sketching.jpg` | 我們的寫生時光 7 | 側拍（只銳化） |
+| `05-moments-8-brushwork.jpg` | 我們的寫生時光 8 | 畫作過程（不調色） |
+| `05-moments-9-windmill-stamps.jpg` | 我們的寫生時光 9 | 畫作過程（不調色） |
 
 **換照片**：用同一個檔名覆蓋上傳即可，不用改程式。記得一併更新 `index.html` 裡該張的 `alt` 說明。
 **新增照片**：照規則取名（例如 `05-moments-6-xxx.jpg`），再到 `index.html` 對應區塊加一行。
