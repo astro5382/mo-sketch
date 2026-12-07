@@ -102,6 +102,7 @@
 | `02-features-1-system.jpg` | 課程特色 01 系統式引導 | 側拍（已調色） |
 | `02-features-2-one-on-one.jpg` | 課程特色 02 個別指導 | 側拍（已調色） |
 | `02-features-3-personal-style.jpg` | 課程特色 03 因材施教 | 側拍（已調色） |
+| `02-features-4-process-street-poster.jpg` | 課程特色・一幅畫的誕生（影片封面＝完成圖） | 畫作（不調色） |
 | `03-info-tools.jpg` | 課程資訊與準備 | 畫作／用具 |
 | `04-teacher-portrait.jpg` | 關於老師 | 老師照片（側拍，輕微調整） |
 | `05-moments-1-group-works.jpg` | 我們的寫生時光 1 | 側拍（已調色） |
@@ -113,6 +114,8 @@
 | `05-moments-7-hilltop-sketching.jpg` | 我們的寫生時光 7 | 側拍（只銳化） |
 | `05-moments-8-brushwork.jpg` | 我們的寫生時光 8 | 畫作過程（不調色） |
 | `05-moments-9-windmill-stamps.jpg` | 我們的寫生時光 9 | 畫作過程（不調色） |
+
+**影片**：`video/02-features-4-process-street.mp4`（一幅畫的誕生，無字、無聲、循環）。換影片時用同檔名覆蓋，並把最後一格存成上面的封面圖。影片是畫作，不調色、不重壓畫質；捲到畫面內才播放，系統設定減少動態效果時只顯示封面。
 
 **換照片**：用同一個檔名覆蓋上傳即可，不用改程式。記得一併更新 `index.html` 裡該張的 `alt` 說明。
 **新增照片**：照規則取名（例如 `05-moments-6-xxx.jpg`），再到 `index.html` 對應區塊加一行。
