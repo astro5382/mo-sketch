@@ -10,8 +10,8 @@ const SOURCES=[
 const IG='https://www.instagram.com/monmoreart/';
 /* 讀不到試算表時顯示的備用資料 */
 const FALLBACK=[
- {日期:'2027-01-09',時間:'10:00–13:00',活動名稱:'清大成功湖寫生',地點:'國立清華大學',集合點:'清大小吃部 7-11 外面座位區',原價:'1000',早鳥價:'900',早鳥截止:'2026-12-31',名額:'10',自備物品:'鉛筆、代針筆、水彩用具',狀態:'報名中'},
- {日期:'2027-01-16',時間:'10:00–13:00',活動名稱:'清大成功湖寫生',地點:'國立清華大學',集合點:'清大小吃部 7-11 外面座位區',原價:'1000',早鳥價:'900',早鳥截止:'2026-12-31',名額:'10',自備物品:'鉛筆、代針筆、水彩用具',狀態:'報名中'}];
+ {日期:'2027-01-09',時間:'10:00–13:00',活動名稱:'清大成功湖寫生',地點:'國立清華大學',集合點:'清大小吃部 7-11 外面座位區',原價:'1000',早鳥價:'900',名額:'10',自備物品:'鉛筆、代針筆、水彩用具',狀態:'報名中'},
+ {日期:'2027-01-16',時間:'10:00–13:00',活動名稱:'清大成功湖寫生',地點:'國立清華大學',集合點:'清大小吃部 7-11 外面座位區',原價:'1000',早鳥價:'900',名額:'10',自備物品:'鉛筆、代針筆、水彩用具',狀態:'報名中'}];
 const WD='日一二三四五六';
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const day=v=>{const m=String(v||'').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
@@ -39,6 +39,14 @@ function signup(s,small){const st=status(s),b=el('a','btn '+(small?'sm ':'')+'go
  if(st=='報名中'){if(link){b.href=link;b.textContent=small?'報名':'填寫報名表單'}else{b.href=IG;b.textContent=small?'IG 報名':'IG 私訊報名'}b.target='_blank';b.rel='noopener'}
  else{b.setAttribute('aria-disabled','true');b.textContent=st=='已額滿'?'已額滿':(small?'即將開放':'報名即將開放')}
  return b}
+/* 價格：早鳥截止留空時，自動設為課程日期前 3 週（21 天）；試算表有填就以填的為準 */
+const EARLY_DAYS=21;
+const ebEnd=s=>day(s.早鳥截止)||new Date(s.d.getFullYear(),s.d.getMonth(),s.d.getDate()-EARLY_DAYS);
+function price(s,today){const full=num(s.原價),eb=num(s.早鳥價);if(!full&&!eb)return null;
+ const p=el('div','price'),dl=ebEnd(s);
+ if(eb&&full&&eb<full&&today<=dl)p.append(el('b','',money(eb)),el('span','',`早鳥價・${md(dl)} 前`),el('s','',`原價 ${money(full)}`));
+ else p.append(el('b','',money(full||eb)));
+ return p}
 const dateTxt=d=>`${md(d)}（${WD[d.getDay()]}）`;
 function course(g,today){
  const s=g[0],multi=g.length>1,open=g.some(x=>status(x)=='報名中');
@@ -54,10 +62,7 @@ function course(g,today){
  const meta=[!multi&&s.時間,s.名額&&same('名額')&&`每場 ${s.名額} 人`].filter(Boolean).join('・');if(meta)c.append(el('div','m',meta));
  if(s.地點||s.集合點){const m=el('div','m');m.append((s.地點||'')+(s.集合點?`｜集合：${s.集合點}`:''));
   const mu=safeUrl(s.地圖連結);if(mu){const a=el('a','','地圖');a.href=mu;a.target='_blank';a.rel='noopener';m.append(' ',a)}c.append(m)}
- const full=num(s.原價),eb=num(s.早鳥價),dl=day(s.早鳥截止);
- if(full||eb){const p=el('div','price');
-  if(eb&&full&&eb<full&&(!dl||today<=dl)){p.append(el('b','',money(eb)),el('span','',`早鳥價${dl?`・${md(dl)} 前`:''}`),el('s','',`原價 ${money(full)}`))}
-  else p.append(el('b','',money(full||eb)));c.append(p)}
+ if(!multi){const p=price(s,today);if(p)c.append(p)}
  const fx=String(s.學習重點||'').split(/[、\n;；]+/).map(x=>x.trim()).filter(Boolean);
  if(fx.length){const fb=el('div','focus');fb.append(el('b','',multi?'學習重點':'本次學習重點'));const ul=el('ul');fx.forEach(x=>ul.append(el('li','',x)));fb.append(ul);c.append(fb)}
  if(s.自備物品)c.append(el('div','m',`請自備：${s.自備物品}`));
@@ -69,6 +74,7 @@ function course(g,today){
   w.append(el('span','dd',dateTxt(x.d)));
   const sub=[x.時間,!same('名額')&&x.名額&&`${x.名額} 人`,status(x)!='報名中'&&status(x)].filter(Boolean).join('・');if(sub)w.append(el('span','tt',sub));
   if(x.備註&&!same('備註'))w.append(el('span','tt',x.備註));
+  const pr=price(x,today);if(pr)w.append(pr);
   li.append(w,signup(x,true));ul.append(li)});
  box.append(ul);c.append(box);return card0}
 (async()=>{
