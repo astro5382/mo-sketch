@@ -67,6 +67,23 @@ dl.list dt{font-weight:700}
 .price b{color:var(--ochre);font-size:22px;white-space:nowrap}
 .price s{color:var(--mute);white-space:nowrap}
 .nw{white-space:nowrap}
+.sess{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.card{background:var(--bg);border-radius:16px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;scroll-margin-top:16px}
+.card:target{outline:3px solid var(--ochre);outline-offset:2px}
+.card .top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.card .d{font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;line-height:1.2}
+.card .t{font-weight:700}
+.card .m{color:var(--mute);font-size:15px}
+.card .m a{text-underline-offset:3px}
+.tag{flex:none;font-size:13px;font-weight:700;border-radius:12px;padding:2px 10px;background:color-mix(in srgb,var(--sky) 14%,transparent);color:var(--ink)}
+.tag.full,.tag.soon{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--mute)}
+.card .price{margin-top:4px}
+.card .btn{margin-top:10px;align-self:start;min-height:42px;padding:8px 18px;font-size:15px}
+.card.past{opacity:.8}
+.empty{margin-top:20px;color:var(--mute)}
+details.past{margin-top:22px}
+details.past summary{cursor:pointer;font-weight:700}
+details.past ul{margin:10px 0 0;padding-left:1.2em;color:var(--mute)}
 .bring{background:var(--bg);border-radius:16px;padding:20px}
 .bring .st img{aspect-ratio:4/3}
 .bring ul{margin:14px 0 0;padding:0;list-style:none}
@@ -100,9 +117,9 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
  <div class="in">
   <div class="brand">MO 繪畫寫生工作坊</div>
   <h1>一個週六上午，<br>把眼前的風景畫下來</h1>
-  <p class="sub">在清大校園，老師陪你一步一步看懂畫面、完成一張自己的作品。零基礎也可以。</p>
-  <div class="facts"><span>1/9（六）、1/16（六）</span><span>10:00–13:00</span><span>國立清華大學</span><span>每場 10 人</span></div>
-  <div class="cta"><a class="btn fill" href="#info">看課程資訊</a><a class="btn" href="#signup">報名方式</a></div>
+  <p class="sub">走到戶外，老師陪你一步一步看懂畫面、完成一張自己的作品。零基礎也可以。</p>
+  <div class="facts" id="facts"><span>週六上午</span><span>半天 3 小時</span><span>小班制</span><span>零基礎可</span></div>
+  <div class="cta"><a class="btn fill" href="#info">看近期場次</a><a class="btn" href="#signup">報名方式</a></div>
   <div class="trio">
    <div class="st"><div><img src="img/matterhorn.jpg" alt="老師手繪的郵票畫，對照真實的馬特洪峰湖景"></div></div>
    <div class="st"><div><img src="img/nice-street.jpg" alt="老師手繪的街景寫生，對照尼斯老街的黃色建築"></div></div>
@@ -130,23 +147,19 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
 <section class="band info" id="info">
  <div class="in cols">
   <div>
-   <h2>課程資訊</h2>
-   <dl class="list">
-    <dt>日期</dt><dd><span class="nw">2027/1/9（六）</span>、<span class="nw">1/16（六）</span>，擇一場</dd>
-    <dt>時間</dt><dd class="nw">10:00–13:00</dd>
-    <dt>集合</dt><dd>清大小吃部 7-11 外面座位區</dd>
-    <dt>費用</dt><dd class="price"><b>$900</b> 早鳥價（12/31 前報名）<br><s>原價 $1,000</s></dd>
-    <dt>名額</dt><dd>每場 10 人，小班制</dd>
-    <dt>程度</dt><dd>零基礎也可以</dd>
-    <dt>雨天</dt><dd>移到有遮蔽的騎樓、迴廊，或延期改期</dd>
-   </dl>
+   <h2>近期場次</h2>
+   <p class="lead">每場人數不多，喜歡哪一場就報哪一場。</p>
+   <div class="sess" id="sess" aria-live="polite"><p class="empty">場次載入中…</p></div>
+   <details class="past" id="past" hidden><summary>過往場次</summary><ul></ul></details>
   </div>
   <div class="bring">
    <div class="st"><div><img src="img/tools.jpg" alt="攜帶式水彩盒、水彩筆、代針筆和線稿" loading="lazy"></div></div>
-   <h3>準備物品</h3>
+   <h3>每場都一樣</h3>
    <ul>
     <li><b>活動提供</b>紙張</li>
-    <li><b>請自備</b>鉛筆、代針筆、水彩用具</li>
+    <li><b>請自備</b><span id="bringTxt">鉛筆、代針筆、水彩用具</span></li>
+    <li><b>程度</b>零基礎也可以</li>
+    <li><b>雨天</b>移到有遮蔽的騎樓、迴廊，或延期改期</li>
    </ul>
    <p class="lead" style="margin-top:10px">手邊沒有用具也沒關係，需要租借或購買都可以私訊老師。</p>
   </div>
@@ -185,9 +198,9 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
 <section class="band sign" id="signup">
  <div class="in">
   <h2>報名方式</h2>
-  <p>報名表單即將開放。想先預留名額，或對課程有任何問題，歡迎到 IG 私訊老師。</p>
+  <p>每一場的報名按鈕都在場次卡片上。想先預留名額，或對課程有任何問題，歡迎到 IG 私訊老師。</p>
   <div class="cta">
-   <a class="btn fill" id="form" aria-disabled="true">報名表單即將開放</a>
+   <a class="btn fill" href="#info">看近期場次</a>
    <a class="btn" href="https://www.instagram.com/monmoreart/" target="_blank" rel="noopener">IG 私訊老師</a>
    <a class="btn" href="https://linktr.ee/moandmoreart" target="_blank" rel="noopener">所有連結</a>
   </div>
@@ -198,9 +211,75 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
 
 <script>
 {
-const FORM_URL='';
-const f=document.getElementById('form');
-if(FORM_URL){f.href=FORM_URL;f.target='_blank';f.rel='noopener';f.removeAttribute('aria-disabled');f.textContent='填寫報名表單'}
+/* 場次資料：Google 試算表「場次」分頁。新增一列 = 新增一場 */
+const SHEET='11lD9hkzOOHXTEJPfszp-Enge6zkDlj9p3l9YwWxehmY';
+const SOURCES=[
+ `https://docs.google.com/spreadsheets/d/${SHEET}/export?format=csv&gid=0`,
+ `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('場次')}`];
+const IG='https://www.instagram.com/monmoreart/';
+/* 讀不到試算表時顯示的備用資料 */
+const FALLBACK=[
+ {日期:'2027-01-09',時間:'10:00–13:00',活動名稱:'清大校園寫生',地點:'國立清華大學',集合點:'清大小吃部 7-11 外面座位區',原價:'1000',早鳥價:'900',早鳥截止:'2026-12-31',名額:'10',自備物品:'鉛筆、代針筆、水彩用具',狀態:'報名中'},
+ {日期:'2027-01-16',時間:'10:00–13:00',活動名稱:'清大校園寫生',地點:'國立清華大學',集合點:'清大小吃部 7-11 外面座位區',原價:'1000',早鳥價:'900',早鳥截止:'2026-12-31',名額:'10',自備物品:'鉛筆、代針筆、水彩用具',狀態:'報名中'}];
+const WD='日一二三四五六';
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const day=v=>{const m=String(v||'').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const num=v=>{const n=String(v||'').replace(/[^\d]/g,'');return n?+n:null};
+const money=n=>'$'+n.toLocaleString('en-US');
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'';
+function csv(t){const rows=[];let r=[],f='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','){r.push(f);f=''}
+  else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}
+  else f+=c}
+ if(f||r.length){r.push(f);rows.push(r)}
+ const h=(rows.shift()||[]).map(x=>x.trim());
+ return rows.map(x=>Object.fromEntries(h.map((k,i)=>[k,(x[i]||'').trim()])))}
+async function load(){
+ for(const u of SOURCES){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;
+  const rows=csv(await r.text());if(rows.length&&'日期' in rows[0])return rows}catch(e){}}
+ return FALLBACK}
+function card(s,today){
+ const c=el('article','card');c.id=s.iso;
+ const top=el('div','top');const d=el('div','d',`${s.d.getFullYear()}/${md(s.d)}（${WD[s.d.getDay()]}）`);
+ const st=s.狀態||'報名中';const tag=el('span','tag'+(st=='已額滿'?' full':st=='即將開放'?' soon':''),st);
+ top.append(d,tag);c.append(top);
+ if(s.活動名稱)c.append(el('div','t',s.活動名稱));
+ const meta=[s.時間,s.名額&&`每場 ${s.名額} 人`].filter(Boolean).join('・');if(meta)c.append(el('div','m',meta));
+ if(s.地點||s.集合點){const m=el('div','m');m.append((s.地點||'')+(s.集合點?`｜集合：${s.集合點}`:''));
+  const mu=safeUrl(s.地圖連結);if(mu){const a=el('a','','地圖');a.href=mu;a.target='_blank';a.rel='noopener';m.append(' ',a)}c.append(m)}
+ const full=num(s.原價),eb=num(s.早鳥價),dl=day(s.早鳥截止);
+ if(full||eb){const p=el('div','price');
+  if(eb&&full&&eb<full&&(!dl||today<=dl)){p.append(el('b','',money(eb)),` 早鳥價${dl?`（${md(dl)} 前報名）`:''} `,el('s','',`原價 ${money(full)}`))}
+  else p.append(el('b','',money(full||eb)));c.append(p)}
+ if(s.自備物品)c.append(el('div','m',`請自備：${s.自備物品}`));
+ if(s.備註)c.append(el('div','m',s.備註));
+ const b=el('a','btn dark');const link=safeUrl(s.報名連結);
+ if(st=='報名中'){if(link){b.href=link;b.textContent='填寫報名表單'}else{b.href=IG;b.textContent='IG 私訊報名'}b.target='_blank';b.rel='noopener'}
+ else{b.setAttribute('aria-disabled','true');b.textContent=st=='已額滿'?'已額滿':'報名即將開放'}
+ c.append(b);return c}
+(async()=>{
+ const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+ const all=(await load()).map(s=>({...s,d:day(s.日期)})).filter(s=>s.d&&s.狀態!=='隱藏')
+  .map(s=>({...s,iso:`${s.d.getFullYear()}-${String(s.d.getMonth()+1).padStart(2,'0')}-${String(s.d.getDate()).padStart(2,'0')}`}))
+  .sort((a,b)=>a.d-b.d);
+ const up=all.filter(s=>s.d>=today),past=all.filter(s=>s.d<today).reverse();
+ const box=document.getElementById('sess');box.textContent='';
+ if(up.length)up.forEach(s=>box.append(card(s,today)));
+ else{const p=el('p','empty','目前還沒有新的場次，下一場確定後會公布在這裡，也會在 IG 通知大家。');box.append(p)}
+ if(past.length){const det=document.getElementById('past'),ul=det.querySelector('ul');det.hidden=false;
+  det.querySelector('summary').textContent=`過往場次（${past.length}）`;
+  past.forEach(s=>ul.append(el('li','',`${s.iso.replace(/-/g,'/')}　${s.活動名稱||''}${s.地點?'｜'+s.地點:''}`)))}
+ /* hero：用最近一場的資訊 */
+ if(up.length){const n=up[0],same=up.filter(s=>s.地點===n.地點&&s.時間===n.時間);
+  const f=document.getElementById('facts');f.textContent='';
+  [same.slice(0,3).map(s=>`${md(s.d)}（${WD[s.d.getDay()]}）`).join('、'),n.時間,n.地點,n.名額&&`每場 ${n.名額} 人`]
+   .filter(Boolean).forEach(x=>f.append(el('span','',x)));
+  if(n.自備物品)document.getElementById('bringTxt').textContent=n.自備物品}
+ if(location.hash.length>1){const tg=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(tg)tg.scrollIntoView()}
+})();
 const g=document.getElementById('gal');
 const step=d=>{const it=g.querySelector('.st');const w=it?it.getBoundingClientRect().width+22:300;g.scrollBy({left:d*w,behavior:'smooth'})};
 document.getElementById('prev').addEventListener('click',()=>step(-1));
