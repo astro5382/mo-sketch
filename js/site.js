@@ -32,13 +32,26 @@ async function load(){
  for(const u of SOURCES){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;
   const rows=csv(await r.text());if(rows.length&&'日期' in rows[0])return rows}catch(e){}}
  return FALLBACK}
-function card(s,today){
- let c=el('article','card');c.id=s.iso;
- const top=el('div','top');const d=el('div','d',`${md(s.d)}（${WD[s.d.getDay()]}）`);d.append(el('small','',s.d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})));
- const st=s.狀態||'報名中';const tag=el('span','tag2'+(st=='報名中'?'':' off'),st);
- top.append(d,tag);c.append(top);const card0=c;c=el('div','body');card0.append(c);
- if(s.活動名稱)c.append(el('div','t',s.活動名稱));
- const meta=[s.時間,s.名額&&`每場 ${s.名額} 人`].filter(Boolean).join('・');if(meta)c.append(el('div','m',meta));
+/* 一個課程一張卡：「活動名稱」相同的未來場次合成一張，卡片內列出可選日期 */
+const ZH=['','一','兩','三','四','五','六','七','八','九','十'];
+const status=s=>s.狀態||'報名中';
+function signup(s,small){const st=status(s),b=el('a','btn '+(small?'sm ':'')+'gold');const link=safeUrl(s.報名連結);
+ if(st=='報名中'){if(link){b.href=link;b.textContent=small?'報名':'填寫報名表單'}else{b.href=IG;b.textContent=small?'IG 報名':'IG 私訊報名'}b.target='_blank';b.rel='noopener'}
+ else{b.setAttribute('aria-disabled','true');b.textContent=st=='已額滿'?'已額滿':(small?'即將開放':'報名即將開放')}
+ return b}
+const dateTxt=d=>`${md(d)}（${WD[d.getDay()]}）`;
+function course(g,today){
+ const s=g[0],multi=g.length>1,open=g.some(x=>status(x)=='報名中');
+ const card0=el('article','card'+(multi?' multi':''));if(!multi)card0.id=s.iso;
+ const top=el('div','top');let d;
+ if(multi){d=el('div','d',s.活動名稱);d.append(el('small','',`${g.length} sessions`))}
+ else{d=el('div','d',dateTxt(s.d));d.append(el('small','',s.d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})))}
+ const st=multi?(open?'報名中':status(s)):status(s);
+ top.append(d,el('span','tag2'+(st=='報名中'?'':' off'),st));card0.append(top);
+ const c=el('div','body');card0.append(c);
+ if(!multi&&s.活動名稱)c.append(el('div','t',s.活動名稱));
+ const same=k=>g.every(x=>(x[k]||'')==(s[k]||''));
+ const meta=[!multi&&s.時間,s.名額&&same('名額')&&`每場 ${s.名額} 人`].filter(Boolean).join('・');if(meta)c.append(el('div','m',meta));
  if(s.地點||s.集合點){const m=el('div','m');m.append((s.地點||'')+(s.集合點?`｜集合：${s.集合點}`:''));
   const mu=safeUrl(s.地圖連結);if(mu){const a=el('a','','地圖');a.href=mu;a.target='_blank';a.rel='noopener';m.append(' ',a)}c.append(m)}
  const full=num(s.原價),eb=num(s.早鳥價),dl=day(s.早鳥截止);
@@ -46,13 +59,18 @@ function card(s,today){
   if(eb&&full&&eb<full&&(!dl||today<=dl)){p.append(el('b','',money(eb)),el('span','',`早鳥價${dl?`・${md(dl)} 前`:''}`),el('s','',`原價 ${money(full)}`))}
   else p.append(el('b','',money(full||eb)));c.append(p)}
  const fx=String(s.學習重點||'').split(/[、\n;；]+/).map(x=>x.trim()).filter(Boolean);
- if(fx.length){const fb=el('div','focus');fb.append(el('b','','本次學習重點'));const ul=el('ul');fx.forEach(x=>ul.append(el('li','',x)));fb.append(ul);c.append(fb)}
+ if(fx.length){const fb=el('div','focus');fb.append(el('b','',multi?'學習重點':'本次學習重點'));const ul=el('ul');fx.forEach(x=>ul.append(el('li','',x)));fb.append(ul);c.append(fb)}
  if(s.自備物品)c.append(el('div','m',`請自備：${s.自備物品}`));
- if(s.備註)c.append(el('div','m',s.備註));
- const b=el('a','btn gold');const link=safeUrl(s.報名連結);
- if(st=='報名中'){if(link){b.href=link;b.textContent='填寫報名表單'}else{b.href=IG;b.textContent='IG 私訊報名'}b.target='_blank';b.rel='noopener'}
- else{b.setAttribute('aria-disabled','true');b.textContent=st=='已額滿'?'已額滿':'報名即將開放'}
- c.append(b);return card0}
+ if(s.備註&&(!multi||same('備註')))c.append(el('div','m',s.備註));
+ if(!multi){c.append(signup(s));return card0}
+ const box=el('div','pick');box.append(el('b','',`選擇一個場次參加・${ZH[g.length]||g.length}場內容相同`));
+ const ul=el('ul');
+ g.forEach(x=>{const li=el('li');li.id=x.iso;const w=el('div','w');
+  w.append(el('span','dd',dateTxt(x.d)));
+  const sub=[x.時間,!same('名額')&&x.名額&&`${x.名額} 人`,status(x)!='報名中'&&status(x)].filter(Boolean).join('・');if(sub)w.append(el('span','tt',sub));
+  if(x.備註&&!same('備註'))w.append(el('span','tt',x.備註));
+  li.append(w,signup(x,true));ul.append(li)});
+ box.append(ul);c.append(box);return card0}
 (async()=>{
  const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
  const all=(await load()).map(s=>({...s,d:day(s.日期)})).filter(s=>s.d&&s.狀態!=='隱藏')
@@ -60,7 +78,7 @@ function card(s,today){
   .sort((a,b)=>a.d-b.d);
  const up=all.filter(s=>s.d>=today),past=all.filter(s=>s.d<today).reverse();
  const box=document.getElementById('sess');box.textContent='';
- if(up.length)up.forEach(s=>box.append(card(s,today)));
+ if(up.length){const gs=new Map();up.forEach(s=>{const k=(s.活動名稱||'').trim()||s.iso;if(!gs.has(k))gs.set(k,[]);gs.get(k).push(s)});gs.forEach(g=>box.append(course(g,today)))}
  else{const p=el('p','empty','新課程規劃中，確定後會公布在這裡，也會在 IG 通知大家。');box.append(p)}
  if(past.length){const det=document.getElementById('past'),ul=det.querySelector('ul');det.hidden=false;
   det.querySelector('summary').textContent=`過往場次（${past.length}）`;
