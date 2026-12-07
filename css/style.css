@@ -118,6 +118,16 @@ h3{font-size:19px;margin:16px 0 4px}
 .how h3{margin-top:2px}
 .how p{color:var(--mute);font-size:15px}
 
+/* 5.6b 一幅畫的誕生：畫作過程影片（郵票框）+ 步驟。影片不調色，放 video/ */
+.birth{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(48px,6vw,80px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.birth video{display:block;width:100%;aspect-ratio:720/1034;object-fit:cover;background:var(--sand)}
+.birth .en{font-family:var(--en);font-style:italic;color:var(--gold);font-size:20px}
+.birth h3{font-size:clamp(22px,2.4vw,28px);margin-top:2px}
+.birth-txt>p{color:var(--mute);font-size:15px;margin-top:8px}
+.birth ol{list-style:none;padding:0;margin:22px 0 0;counter-reset:s;display:grid;gap:0}
+.birth li{counter-increment:s;display:flex;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-soft)}
+.birth li::before{content:"0" counter(s);font-family:var(--en);font-style:italic;color:var(--gold);font-size:19px;min-width:24px}
+
 /* 5.7 近期課程 + 場次卡片（卡片由 js/site.js 依試算表產生） */
 .info{background:var(--sand)}
 .cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
@@ -194,6 +204,8 @@ footer{background:var(--teal-dark);color:color-mix(in srgb,var(--on-dark) 60%,tr
   .hero .in,.cols,.tea,.how{grid-template-columns:minmax(0,1fr)}
   .table{justify-self:center;max-width:420px}
   .tea>.st,.tea>.ph{max-width:300px}
+  .birth{grid-template-columns:minmax(0,1fr)}
+  .birth>.st{max-width:300px;justify-self:center}
   .stats b{font-size:24px}
   .nav nav{display:none}
 }
