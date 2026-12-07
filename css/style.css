@@ -144,6 +144,18 @@ h3{font-size:19px;margin:16px 0 4px}
 .card .t{font-family:var(--serif);font-weight:600;font-size:17px}
 .card .m{color:var(--mute);font-size:14px;line-height:1.7}
 .card .btn{margin-top:14px;align-self:stretch;min-height:44px}
+/* 同一課程多個場次：合成一張卡，佔滿整排，卡內列出日期 */
+.card.multi{grid-column:1/-1}
+.card.multi .d{font-size:21px;letter-spacing:.04em}
+.pick{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.pick>b{display:block;font-size:14px;color:var(--teal);letter-spacing:.04em;margin-bottom:6px}
+.pick ul{list-style:none;margin:0;padding:0}
+.pick li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);scroll-margin-top:90px}
+.pick li:target{background:color-mix(in srgb,var(--gold-light) 18%,transparent)}
+.pick .w{display:flex;flex-direction:column}
+.pick .dd{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:.04em}
+.pick .tt{font-size:13px;color:var(--mute)}
+.card .pick .btn.sm{margin:0;align-self:center;min-height:40px;padding:0 18px;flex:none}
 .price{margin-top:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .price b{font-family:var(--en);font-weight:600;font-size:30px;color:var(--gold);line-height:1}
 .price span{font-size:13px;color:var(--gold)}
