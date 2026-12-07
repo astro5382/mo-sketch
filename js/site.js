@@ -73,7 +73,14 @@ function card(s,today){
 })();
 const g=document.getElementById('gal');
 const step=d=>{const it=g.firstElementChild;const w=it?it.getBoundingClientRect().width+22:300;g.scrollBy({left:d*w,behavior:'smooth'})};
-document.getElementById('prev').addEventListener('click',()=>step(-1));
-document.getElementById('next').addEventListener('click',()=>step(1));
+document.getElementById('galPrev').addEventListener('click',()=>step(-1));
+document.getElementById('galNext').addEventListener('click',()=>step(1));
 g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+})();
+
+/* 一幅畫的誕生：捲到畫面內才播放；系統設定「減少動態效果」時只顯示完成圖 */
+(function(){
+const v=document.getElementById('birthVid');if(!v)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.35}).observe(v);
 })();
