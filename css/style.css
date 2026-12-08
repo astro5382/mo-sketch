@@ -205,6 +205,9 @@ details.past ul{margin:10px 0 0;padding-left:1.2em;color:var(--mute)}
 .faq summary::after{content:"+";color:var(--gold);font-family:var(--sans);font-size:22px;line-height:1}
 .faq details[open] summary::after{content:"−"}
 .faq details p{color:var(--mute);margin-top:8px;font-size:15px}
+.faq details ul{color:var(--mute);margin:8px 0 0;padding-left:1.2em;font-size:15px}
+.faq details li{margin:4px 0}
+dd a{color:var(--teal);text-underline-offset:3px}
 
 /* 5.12 報名區 + 頁尾 */
 .sign{background:var(--teal-dark);color:var(--on-dark);text-align:center}
