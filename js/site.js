@@ -3,7 +3,7 @@
    試算表換了，只要改下面的 SHEET。 */
 (()=>{
 /* 場次資料：Google 試算表「場次」分頁。新增一列 = 新增一場 */
-const SHEET='11lD9hkzOOHXTEJPfszp-Enge6zkDlj9p3l9YwWxehmY';
+const SHEET='1-Tk4FvSnhMSJl_JKfNJLHHF1AN_P4InZO7qNlTrHf7U';
 const SOURCES=[
  `https://docs.google.com/spreadsheets/d/${SHEET}/export?format=csv&gid=0`,
  `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('場次')}`];
@@ -68,7 +68,7 @@ function course(g,today){
  if(s.自備物品)c.append(el('div','m',`請自備：${s.自備物品}`));
  if(s.備註&&(!multi||same('備註')))c.append(el('div','m',s.備註));
  if(!multi){c.append(signup(s));return card0}
- const box=el('div','pick');box.append(el('b','',`選擇一個場次參加・${ZH[g.length]||g.length}場內容相同`));
+ const box=el('div','pick');box.append(el('b','','開課場次'));
  const ul=el('ul');
  g.forEach(x=>{const li=el('li');li.id=x.iso;const w=el('div','w');
   w.append(el('span','dd',dateTxt(x.d)));
