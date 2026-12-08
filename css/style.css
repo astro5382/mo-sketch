@@ -170,6 +170,8 @@ h3{font-size:19px;margin:16px 0 4px}
 .focus b{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:500}
 .focus ul{margin:4px 0 0;padding-left:1.1em;font-size:14px;line-height:1.75}
 .empty{color:var(--mute)}
+.xlink{margin:16px 0 0;font-size:13px;color:var(--mute)}
+.xlink a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 details.past{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
 details.past summary{cursor:pointer;font-weight:500;letter-spacing:.08em}
 details.past ul{margin:10px 0 0;padding-left:1.2em;color:var(--mute)}
