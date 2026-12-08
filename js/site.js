@@ -83,7 +83,8 @@ function course(g,today){
  box.append(ul);c.append(box);return card0}
 (async()=>{
  const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
- const all=(await load()).map(s=>({...s,d:day(s.日期)})).filter(s=>s.d&&s.狀態!=='隱藏')
+ /* 寫生網站只放戶外場次：「類型」是 outdoor 或空白（空白視為 outdoor）；室內場次在 MO 官網 */
+ const all=(await load()).filter(s=>((s.類型||'').trim().toLowerCase()||'outdoor')=='outdoor').map(s=>({...s,d:day(s.日期)})).filter(s=>s.d&&s.狀態!=='隱藏')
   .map(s=>({...s,iso:`${s.d.getFullYear()}-${String(s.d.getMonth()+1).padStart(2,'0')}-${String(s.d.getDate()).padStart(2,'0')}`}))
   .sort((a,b)=>a.d-b.d);
  const up=all.filter(s=>s.d>=today),past=all.filter(s=>s.d<today).reverse();
