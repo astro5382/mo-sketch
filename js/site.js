@@ -37,8 +37,11 @@ const ZH=['','一','兩','三','四','五','六','七','八','九','十'];
 const status=s=>s.狀態||'報名中';
 function signup(s,small){const st=status(s),b=el('a','btn '+(small?'sm ':'')+'gold');const link=safeUrl(s.報名連結);
  if(st=='報名中'){if(link){b.href=link;b.textContent=small?'報名':'填寫報名表單'}else{b.href=IG;b.textContent=small?'IG 報名':'IG 私訊報名'}b.target='_blank';b.rel='noopener'}
+ else if(st=='已額滿'&&link){b.className='btn '+(small?'sm ':'')+'wait';b.href=link;b.textContent=small?'登記候補':'額滿・登記候補';b.target='_blank';b.rel='noopener'}
  else{b.setAttribute('aria-disabled','true');b.textContent=st=='已額滿'?'已額滿':(small?'即將開放':'報名即將開放')}
  return b}
+/* 剩餘名額：報名人數達開班門檻後，報名系統才會在試算表「剩餘名額」填數字；空白 = 不顯示 */
+function seat(s){const n=num(s.剩餘名額);return status(s)=='報名中'&&n?el('span','seat',`開班成功・剩 ${n} 位`):null}
 /* 價格：早鳥截止留空時，自動設為課程日期前 3 週（21 天）；試算表有填就以填的為準 */
 const EARLY_DAYS=21;
 const ebEnd=s=>day(s.早鳥截止)||new Date(s.d.getFullYear(),s.d.getMonth(),s.d.getDate()-EARLY_DAYS);
@@ -67,7 +70,7 @@ function course(g,today){
  if(fx.length){const fb=el('div','focus');fb.append(el('b','',multi?'學習重點':'本次學習重點'));const ul=el('ul');fx.forEach(x=>ul.append(el('li','',x)));fb.append(ul);c.append(fb)}
  if(s.自備物品)c.append(el('div','m',`請自備：${s.自備物品}`));
  if(s.備註&&(!multi||same('備註')))c.append(el('div','m',s.備註));
- if(!multi){c.append(signup(s));return card0}
+ if(!multi){const se=seat(s);if(se)c.append(se);c.append(signup(s));return card0}
  const box=el('div','pick');box.append(el('b','','開課場次'));
  const ul=el('ul');
  g.forEach(x=>{const li=el('li');li.id=x.iso;const w=el('div','w');
@@ -75,6 +78,7 @@ function course(g,today){
   const sub=[x.時間,!same('名額')&&x.名額&&`${x.名額} 人`,status(x)!='報名中'&&status(x)].filter(Boolean).join('・');if(sub)w.append(el('span','tt',sub));
   if(x.備註&&!same('備註'))w.append(el('span','tt',x.備註));
   const pr=price(x,today);if(pr)w.append(pr);
+  const se=seat(x);if(se)w.append(se);
   li.append(w,signup(x,true));ul.append(li)});
  box.append(ul);c.append(box);return card0}
 (async()=>{
